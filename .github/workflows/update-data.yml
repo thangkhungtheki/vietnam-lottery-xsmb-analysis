@@ -3,7 +3,7 @@ name: Update data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '35 11 * * *' # 18:35 giờ Việt Nam
+    - cron: '59 11 * * *' # 18:35 giờ Việt Nam
 
 permissions:
   contents: write
