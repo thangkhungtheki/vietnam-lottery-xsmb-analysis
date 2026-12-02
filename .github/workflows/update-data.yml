@@ -3,11 +3,14 @@ name: Update data
 on:
   workflow_dispatch:
   schedule:
-    - cron: 35 11 * * * # 6:35 PM in Vietnam
+    - cron: '35 11 * * *' # 18:35 giờ Việt Nam
+
+permissions:
+  contents: write
 
 jobs:
   update-data:
-    if: github.repository_owner == 'khiemdoan'
+    if: github.repository_owner == 'thangkhungtheki'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo content
@@ -31,7 +34,6 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-
           git config --global user.email "action@github.com"
           git config --global user.name "GitHub Action"
           git add .
